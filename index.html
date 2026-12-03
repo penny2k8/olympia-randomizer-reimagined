@@ -16,9 +16,24 @@
         <script src="bootstrap/dist/js/bootstrap.min.js"></script>
   </head>
   <body class="p-3 m-0 border-0 bd-example m-0 border-0">
-    <div class="container-md vh-50">
+    <div class="container-float vh-50">
       <br>
       <br>
+      <div class="toast-container position-fixed top-0 end-0 p-3" id="toast-container">
+        <div class="toast align-items-center text-bg-success border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="copysuccess">
+        <div class="toast-body">
+          Sao chép thành công vào bộ nhớ
+        </div>
+      </div>
+      <div class="toast align-items-center text-bg-warning border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="copyfail">
+        <div class="toast-body">
+          Sao chép không thành công vào bộ nhớ, vui lòng cấp quyền cho website ghi nội dung vào bộ nhớ
+        </div>
+      </div>
+      <div class="toast align-items-center text-bg-danger border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="pleasefill">
+        <div class="toast-body" style="text-align: center;">Vui lòng điền đầy đủ các ô nhập tên thí sinh</div>
+      </div>
+    </div>
       <div class="row" style="text-align: center;">
         <header><h1 class="montserrat-semibold">Olympia Randomizer Reimagined</h1></header>
       </div>
@@ -58,23 +73,8 @@
           </div> 
         </div>
       </div>
-      <div class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" id="copysuccess">
-        <div class="toast-body">
-          Sao chép thành công vào bộ nhớ
-        </div>
-      </div>
-      <div class="toast align-items-center text-bg-warning border-0" role="alert" aria-live="assertive" aria-atomic="true" id="copyfail">
-        <div class="toast-body">
-          Sao chép không thành công vào bộ nhớ, vui lòng cấp quyền cho website ghi nội dung vào bộ nhớ
-        </div>
-      </div>
-      <div class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true" id="pleasefill">
-        <div class="toast-body">
-          Vui lòng điền đầy đủ các ô nhập tên thí sinh
-        </div>
-      </div>
     </div>
-      <div class="container fixed-bottom vh-50" style="font-size: 16px;"> 
+      <div class="container-fluid fixed-bottom vh-50" style="font-size: 16px;"> 
         <div class="row">
               <div class="col"><input type="text" class="form-control box border-2" id="nameS1" placeholder="Nhập tên thí sinh 1" required></div>
               <div class="col"><input type="text" class="form-control box border-2" id="nameS2" placeholder="Nhập tên thí sinh 2" required></div>
@@ -95,7 +95,10 @@
         </div>
         <footer class="d-flex flex-wrap justify-content-between align-items-center py-5 my-4 row">
           <div class="col-md-4 align-items-center"> 
-              <span class="mb-3 mb-md-0 text-body-secondary">© 2025 Minh Le</span> 
+              <span class="mb-3 mb-md-0 text-body-secondary" id="foot">© Minh Le</span> 
+              <script>
+              const currentYear = new Date().getFullYear();
+              document.getElementById("foot").innerHTML="© " + currentYear + " Minh Le"</script>
           </div> 
           <div class="col-md-4 d-flex align-items-center"> 
               <span class="mb-3 mb-md-0 text-body-secondary">Inspired by the original <a class="link-olympia link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="https://olympia-randomizer.glitch.me/" target="_blank"> Olympia Randomizer</a></span> 
