@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "sass": "^1.109.0"
+  },
+  "scripts": {
+    "build": "sass scss/custom.scss css/bootstrap.olympia.css --style=compressed --load-path=node_modules",
+    "watch": "sass --watch scss/custom.scss css/bootstrap.olympia.css --load-path=node_modules"
+  }
+}

@@ -8,10 +8,14 @@ const timer = ms => new Promise(res => setTimeout(res, ms));
 const pleasefill = document.getElementById("pleasefill");
 const copysuccess= document.getElementById("copysuccess");
 const copyfail = document.getElementById("copyfail");
+const parse = document.getElementById("parse");
+const modal = document.getElementById("loadModal");
 const pfToast = bootstrap.Toast.getOrCreateInstance(pleasefill);
 const copysuccessToast = bootstrap.Toast.getOrCreateInstance(copysuccess);
 const copyfailToast = bootstrap.Toast.getOrCreateInstance(copyfail);
 const CURRENT_VERSION = "3.2.2"
+const textarea = document.getElementById("contestant-list");
+
 async function load () {
  $("#resultscard1").slideDown()
  await timer(300)
@@ -32,6 +36,7 @@ async function load () {
  submit.disabled = false;
  copy.disabled = false;
   }
+
 async function unload() {
 submit.disabled = true;
 copy.disabled = true;
@@ -44,8 +49,10 @@ copy.disabled = true;
  $("#resultscard3").slideUp()
  $("#resultscard4").slideUp()
   }
+
 submit.onclick = async function() 
 {
+    textarea.value = "";
     display = new Date();
     let valid = 1;
     for (i=1; i<=4; i++)
@@ -113,4 +120,28 @@ async function roll() {
       console.error("Copy failed:", err);
     }
   }
-};
+}
+
+function parseTextareaToArray(element) {
+  const lines = element.value.split(/\r?\n|\r/);
+
+  return lines.map(line => line.trim()).filter(line => line.length > 0);
+}
+
+parse.onclick = function() {
+    let caller = bootstrap.Modal.getOrCreateInstance(modal);
+    const lines = parseTextareaToArray(textarea);
+    if (lines.length > 4)
+    {
+      $("#loadWarn").show();
+    }
+    else
+    {
+      console.log(lines);
+      for (let i=0; i<4; i++)
+      {
+        caller.hide();
+        document.getElementById("nameS" + (i+1)).value = lines[i];
+      }
+    }
+}

@@ -60,7 +60,7 @@
         }
         .input-wrap {
           flex: 0 0 auto;
-          margin-top: 1vh;       /* gap between cards and inputs; increase for more space */
+          margin-top: 1vh; 
         }
         .page-footer {
           flex: 0 0 auto;
@@ -79,21 +79,38 @@
 
       <!-- Toasts -->
       <div class="toast-container position-fixed top-0 end-0 p-3" id="toast-container">
-        <div class="toast align-items-center text-bg-success border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="copysuccess">
+        <div class="toast align-items-center text-bg-olympia-blue border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="copysuccess">
           <div class="toast-body">
             Sao chép thành công vào bộ nhớ
           </div>
         </div>
-        <div class="toast align-items-center text-bg-warning border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="copyfail">
+        <div class="toast align-items-center text-bg-olympia-pink border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="copyfail">
           <div class="toast-body">
             Sao chép không thành công vào bộ nhớ, vui lòng cấp quyền cho website ghi nội dung vào bộ nhớ
           </div>
         </div>
-        <div class="toast align-items-center text-bg-danger border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="pleasefill">
-          <div class="toast-body text-center">Vui lòng điền đầy đủ các ô nhập tên thí sinh</div>
+        <div class="toast align-items-center text-bg-olympia-pink border-0" data-bs-autohide="true" role="alert" aria-live="assertive" aria-atomic="true" id="pleasefill">
+          <div class="toast-body">Vui lòng điền đầy đủ các ô nhập tên thí sinh</div>
         </div>
       </div>
-
+      <div class="modal" tabindex="-1" id="loadModal">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Thêm người từ danh sách</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Nhập danh sách thí sinh vào đây (tối đa bốn người, mỗi dòng chỉ chứa một thí sinh)</p>
+                <textarea id="contestant-list" rows="5" cols="40" style="resize: none;"></textarea>
+                <p class="text-bg-olympia-pink" style="display: none" id="loadWarn">Có nhiều hơn 4 thí sinh được nhập vào, vui lòng chỉ nhập đúng 4 thí sinh</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-olympia-pink montserrat-bold" id="parse">Lưu</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- Header -->
       <header class="container text-center">
         <h1 class="montserrat-semibold">Olympia Randomizer Reimagined</h1>
@@ -103,32 +120,32 @@
       <main class="container">
         <div class="row g-3">
           <div class="col-6 col-md-3" id="c1">
-            <div class="card border border-2 border-olympia resultscard text-center" id="scard">
-              <div class="card-header bg-olympia text-light"><h3>S1</h3></div>
+            <div class="card border border-2 border-olympia-blue resultscard text-center" id="scard">
+              <div class="card-header bg-olympia-blue text-light"><h3 class="montserrat-semibold">S1</h3></div>
               <div class="card-body resultscard" id="resultscard1">
                 <label id="S1" class="name"></label>
               </div>
             </div>
           </div>
           <div class="col-6 col-md-3" id="c2">
-            <div class="card border border-2 border-olympia resultscard text-center" id="scard">
-              <div class="card-header bg-olympia text-light"><h3>S2</h3></div>
+            <div class="card border border-2 resultscard text-center border-olympia-blue montserrat-bold" id="scard">
+              <div class="card-header bg-olympia-blue text-light"><h3 class="montserrat-semibold">S2</h3></div>
               <div class="card-body resultscard" id="resultscard2">
                 <label id="S2" class="name"></label>
               </div>
             </div>
           </div>
           <div class="col-6 col-md-3" id="c3">
-            <div class="card border border-2 border-olympia resultscard text-center" id="scard">
-              <div class="card-header bg-olympia text-light"><h3>S3</h3></div>
+            <div class="card border border-2 border-olympia-blue resultscard text-center montserrat-bold" id="scard">
+              <div class="card-header bg-olympia-blue text-light"><h3 class="montserrat-semibold">S3</h3></div>
               <div class="card-body" id="resultscard3">
                 <label id="S3" class="name"></label>
               </div>
             </div>
           </div>
           <div class="col-6 col-md-3" id="c4">
-            <div class="card border border-2 border-olympia resultscard text-center" id="scard">
-              <div class="card-header bg-olympia text-light"><h3>S4</h3></div>
+            <div class="card border border-2 border-olympia-blue resultscard text-center montserrat-bold" id="scard">
+              <div class="card-header bg-olympia-blue text-light"><h3 class="montserrat-semibold">S4</h3></div>
               <div class="card-body" id="resultscard4">
                 <label id="S4" class="name"></label>
               </div>
@@ -141,14 +158,15 @@
       <div class="input-wrap">
         <div class="container" style="font-size: 16px;">
           <div class="row g-3">
-            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-2" id="nameS1" placeholder="Nhập tên thí sinh 1" required></div>
-            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-2" id="nameS2" placeholder="Nhập tên thí sinh 2" required></div>
-            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-2" id="nameS3" placeholder="Nhập tên thí sinh 3" required></div>
-            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-2" id="nameS4" placeholder="Nhập tên thí sinh 4" required></div>
+            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-1 border-olympia-pink" id="nameS1" placeholder="Nhập tên thí sinh 1" required></div>
+            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-1 border-olympia-pink" id="nameS2" placeholder="Nhập tên thí sinh 2" required></div>
+            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-1 border-olympia-pink" id="nameS3" placeholder="Nhập tên thí sinh 3" required></div>
+            <div class="col-12 col-sm-6 col-md-3"><input type="text" class="form-control box border-1 border-olympia-pink" id="nameS4" placeholder="Nhập tên thí sinh 4" required></div>
           </div>
-          <div class="d-flex flex-column align-items-center gap-2 mt-3">
-            <button class="btn btn-olympia btn-lg montserrat-semibold" id="submit">Chọn vị trí đứng</button>
-            <button class="btn btn-outline-olympia montserrat-semibold" id="copy">Sao chép kết quả</button>
+          <div class="d-flex flex-column align-items-center gap-2 mt-5 control">
+            <button class="btn btn-olympia-blue btn-lg montserrat-semibold" id="submit">Chọn vị trí đứng</button>
+            <button class="btn btn-olympia-pink montserrat-semibold" id="copy">Sao chép kết quả</button>
+            <button class="btn btn-outline-olympia-pink montserrat-semibold" id="copy" data-bs-toggle="modal" data-bs-target="#loadModal">Nhập danh sách thí sinh</button>
           </div>
         </div>
       </div>
@@ -162,7 +180,7 @@
         </script>
         <span class="text-body-secondary">
           Inspired by the original
-          <a class="link-olympia link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="https://olympia-randomizer.glitch.me/" target="_blank">Olympia Randomizer</a>
+          <a class="link-olympia-pink link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="https://olympia-randomizer.glitch.me/" target="_blank">Olympia Randomizer</a>
         </span>
       </footer>
 

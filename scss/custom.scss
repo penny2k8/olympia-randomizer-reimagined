@@ -3,7 +3,8 @@
 /* ------- customize primary button color -------- */ 
 
 $custom-colors: (
-    "olympia": #084089
+    "olympia-blue": #084089,
+    "olympia-pink": #d63384
 );
 
 $theme-colors: map-merge($theme-colors , $custom-colors);
